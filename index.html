@@ -33,6 +33,7 @@ main{max-width:1000px;margin:auto;padding:14px 10px 80px}
 #tip{position:fixed;z-index:60;pointer-events:none;background:var(--g);color:#fff;padding:5px 10px;border-radius:7px;font-size:13px;font-weight:600;display:none;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 #back{position:fixed;bottom:18px;right:18px;z-index:55;background:var(--g);color:#fff;border:0;border-radius:24px;padding:10px 16px;font:inherit;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none;cursor:pointer}
 #top{position:fixed;bottom:18px;left:18px;z-index:55;background:#fff;color:var(--g);border:1px solid #bcd9d2;border-radius:24px;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer}
+.page a.cb{background:#0b8a6f;color:#fff;font-size:clamp(7px,1.25vw,12px);font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;border-radius:20px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2)}.page a.cb:hover{background:#0a4f45;outline:none}
 .hint{max-width:1000px;margin:10px auto 0;padding:0 10px;font-size:13px;color:#4c5d5b}
 .sx{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 auto 14px}.sx>.page{margin:0}
 .sxh{display:none;text-align:center;font-size:12px;color:#4c5d5b;margin:0 0 6px}
@@ -44,6 +45,7 @@ main{max-width:1000px;margin:auto;padding:14px 10px 80px}
 <div class="sw"><input id="q" placeholder="ابحث عن دولتك… (عربي أو English)" autocomplete="off"><div id="res"></div></div>
 <button class="gold" onclick="go(2,0)">🗺️ الخريطة</button>
 <button onclick="go(3,0)">الفهرس</button>
+<button onclick="jump(26,20)">🏥 قائمة المراكز</button>
 <span id="pg">1 / 113</span>
 </div><div class="gb"></div></header>
 <p class="hint">نسخة تفاعلية من الدليل: ابحث عن دولتك من الأعلى، أو اضغط على الدولة في الخريطة، وكل الروابط والأزرار تعمل داخل الصفحة.</p>
@@ -92,7 +94,7 @@ const pg=document.getElementById('pg');addEventListener('scroll',()=>{pg.textCon
 // search
 const q=document.getElementById('q'),res=document.getElementById('res');
 const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْـ]/g,'').trim();
-const items=Object.entries(D.idx).map(([k,v])=>({k,v,n:norm(k)}));const CC={"Bangladesh":28,"India":44,"Pakistan":57,"Ethiopia":67,"Egypt":74,"Philippines":77,"Sri Lanka":81,"Nepal":84,"Indonesia":87,"Kenya":89,"Uganda":91,"Jordan":93,"Türkiye":94,"Nigeria":95,"Syria":96,"Morocco":97,"Sudan":98,"Burundi":99,"Lebanon":100,"Ghana":101,"Sierra Leone":102,"Somalia":103,"Tanzania":104,"Thailand":105,"Yemen":106,"Algeria":107,"South Africa":108,"Tunisia":109,"Uzbekistan":110,"Vietnam":111};Object.keys(D.idx).forEach(k=>{const [ar,en]=k.split(' — ');if(CC[en]!=null)items.push({k:ar+' · مراكز وافد المعتمدة — '+en,v:[CC[en],20],n:norm(k)})});
+const items=Object.entries(D.idx).map(([k,v])=>({k,v,n:norm(k)}));const CC={"Bangladesh":28,"India":44,"Pakistan":57,"Ethiopia":67,"Egypt":74,"Philippines":77,"Sri Lanka":81,"Nepal":84,"Indonesia":87,"Kenya":89,"Uganda":91,"Jordan":93,"Türkiye":94,"Nigeria":95,"Syria":96,"Morocco":97,"Sudan":98,"Burundi":99,"Lebanon":100,"Ghana":101,"Sierra Leone":102,"Somalia":103,"Tanzania":104,"Thailand":105,"Yemen":106,"Algeria":107,"South Africa":108,"Tunisia":109,"Uzbekistan":110,"Vietnam":111};Object.keys(D.idx).forEach(k=>{const [ar,en]=k.split(' — ');if(CC[en]!=null){const [pi,y]=D.idx[k],p=D.pages[pi],el=document.getElementById('p'+(pi+1)),a=document.createElement('a');a.className='cb';a.textContent='المراكز ←';a.href='#p'+(CC[en]+1);a.title='مراكز وافد المعتمدة في '+ar;a.style.cssText=`right:${pct(p.w-555,p.w)};top:${pct(y+41,p.h)};width:${pct(52,p.w)};height:${pct(15,p.h)}`;a.onclick=e=>{e.preventDefault();jump(CC[en],20)};el.appendChild(a)}if(CC[en]!=null)items.push({k:ar+' · مراكز وافد المعتمدة — '+en,v:[CC[en],20],n:norm(k)})});
 let sel=0,cur_=[];
 function render(){const t=norm(q.value);if(!t){res.style.display='none';return}
   cur_=items.filter(x=>x.n.includes(t)).sort((a,b)=>a.n.indexOf(t)-b.n.indexOf(t)).slice(0,12);sel=0;
