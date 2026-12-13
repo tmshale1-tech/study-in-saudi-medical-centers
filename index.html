@@ -52,6 +52,8 @@ main{max-width:1000px;margin:auto;padding:14px 10px 80px}
 .sxh{display:none;text-align:center;font-size:12px;color:#4c5d5b;margin:0 0 6px}
 @media(max-width:700px){.sx>.page{width:900px;max-width:none!important}.sxh{display:block}#top,#back{padding:7px 11px;font-size:13px;bottom:12px}#top{left:12px}#back{right:12px}.bar h1{font-size:14px}}
 @media print{header,.hint,#top,#back,#tip,.sxh{display:none!important}.page{box-shadow:none;break-after:page;margin:0 auto}}
+.bar a.fb{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;text-decoration:none;white-space:nowrap}
+.eb{background:#fff;border:1px solid #bcd9d2;color:#0a4f45;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:clamp(5px,1.1vw,11px);box-shadow:0 1px 2px rgba(0,0,0,.12)}.eb:hover{background:#fff6dd;border-color:#d4b16a}
 </style></head><body>
 <header><div class="bar">
 <h1>دليل الفحص الطبي لتأشيرة الدراسة</h1>
@@ -59,6 +61,7 @@ main{max-width:1000px;margin:auto;padding:14px 10px 80px}
 <button class="gold" onclick="go(2,0)">🗺️ الخريطة</button>
 <button onclick="go(3,0)">الفهرس</button>
 <button onclick="jump(26,20)">🏥 قائمة المراكز</button>
+<a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSfbOLYUpul6WEDqykOaOOL2dG7dIhbjHBMfprYQDkeSIUIO4w/viewform" target="_blank" rel="noopener" title="أرسل ملاحظة أو تعديلاً على الدليل — لا يُطلب تسجيل دخول">✏️ ملاحظة أو تعديل</a>
 <span id="pg">1 / 113</span>
 </div><div class="gb"></div></header>
 <p class="hint">نسخة تفاعلية من الدليل: ابحث عن دولتك من الأعلى، أو اضغط على الدولة في الخريطة، وكل الروابط والأزرار تعمل داخل الصفحة.</p>
@@ -145,4 +148,6 @@ q.oninput=render;q.onfocus=render;
 q.onkeydown=e=>{if(e.key==='ArrowDown'){sel=Math.min(sel+1,cur_.length-1)}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0)}else if(e.key==='Enter'){pick(sel);return}else return;e.preventDefault();[...res.children].forEach((c,i)=>c.classList.toggle('on',i===sel))};
 res.onclick=e=>{const d=e.target.closest('[data-i]');if(d)pick(+d.dataset.i)};
 document.addEventListener('click',e=>{if(!e.target.closest('.sw'))res.style.display='none'});
+
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfbOLYUpul6WEDqykOaOOL2dG7dIhbjHBMfprYQDkeSIUIO4w/viewform';Object.keys(D.idx).forEach(k=>{const [pi,y]=D.idx[k],p=D.pages[pi],el=document.getElementById('p'+(pi+1));if(!el)return;const a=document.createElement('a');a.className='eb';a.textContent='✏️';a.href=FORM+'?usp=pp_url&entry.875810029='+encodeURIComponent(k);a.target='_blank';a.rel='noopener';a.title='أرسل ملاحظة أو تعديلاً عن '+k.split(' — ')[0];a.style.cssText=`right:${pct(p.w-581,p.w)};top:${pct(y+29,p.h)};width:${pct(15,p.w)};height:${pct(15,p.h)}`;el.appendChild(a)});
 </script></body></html>
