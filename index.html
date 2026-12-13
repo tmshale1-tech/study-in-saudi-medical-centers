@@ -117,13 +117,20 @@ function apSteps(){const P=document.getElementById('apop');if(P)P.style.display=
 <li><b>اكتب رقم شهادة الأبوستيل</b> (Certificate Number) <b>وتاريخ إصدارها</b> كما هما مدوّنان في أعلى الشهادة.</li>
 <li><b>ادمج المرفقات في ملف PDF واحد:</b> الوثيقة الأصلية، ثم شهادة الأبوستيل، ثم الترجمة المعتمدة إن لم تكن الوثيقة بالعربية أو الإنجليزية، وارفعه في الخانة المخصصة.</li>
 </ol>
+<h3>التقرير الطبي والأبوستيل</h3>
+<ul>
+<li><b>يُغني عن تصديق السفارة:</b> تسري اتفاقية الأبوستيل على المملكة منذ 7 ديسمبر 2022، والوثيقة الأجنبية التي تحمل شهادة أبوستيل لا تحتاج تصديق وزارة الخارجية أو السفارة السعودية. ويشمل ذلك التقرير الطبي إذا صدر من دولة عضو في الاتفاقية.</li>
+<li><b>ماذا يثبت الختم:</b> يثبت صحة توقيع الطبيب وختم الجهة الصحية، ولا يثبت نتائج الفحص. وإذا صدر التقرير من عيادة أو مستشفى خاص فقد تطلب جهة الأبوستيل في بلدك توثيقه أولاً لدى كاتب العدل أو وزارة الصحة.</li>
+<li><b>طريقة التقديم:</b> سلّم أصل التقرير مع شهادة الأبوستيل ضمن ملف التأشيرة لدى الجهة التي تستقبل طلبك في بلدك (السفارة أو مركز «تأشير»)، وارفع نسختهما في منصة التأشيرات كما في الخطوات أعلاه.</li>
+<li><b>الترجمة:</b> إذا كان التقرير أو شهادة الأبوستيل بغير العربية أو الإنجليزية فأرفق ترجمة معتمدة.</li>
+</ul>
 <h3>ملاحظات مهمة لقبول الطلب</h3>
 <ul>
 <li><b>عضوية الدولة في الاتفاقية:</b> يغني الأبوستيل عن تصديق السفارة السعودية فقط إذا كانت الدولة التي أصدرت الوثيقة عضواً في اتفاقية لاهاي، وهي الدول التي عليها شارة «أبوستيل ✓» في هذا الدليل.</li>
 <li><b>وضوح رمز التحقق (QR):</b> تأكد أن رمز QR على شهادة الأبوستيل واضح ومقروء، لأن التحقق منه يتم إلكترونياً.</li>
 <li><b>أسماء الخانات قد تختلف:</b> اتبع ما يظهر لك في المنصة، وعند الشك تواصل مع الجهة المختصة أو إدارة الطلبة الدوليين في جامعتك.</li>
 </ul>
-<a class="o" href="https://www.hcch.net/en/instruments/conventions/authorities1/?cid=41" target="_blank" rel="noopener">🏛️ الجهات الرسمية المختصة بإصدار الأبوستيل (لاهاي)</a></div>`;M.onclick=e=>{if(e.target===M)M.style.display='none'};document.body.appendChild(M);document.addEventListener('keydown',e=>{if(e.key==='Escape')M.style.display='none'})}M.style.display='flex';M.querySelector('.x').focus()}
+<a class="o" href="https://www.hcch.net/en/instruments/conventions/authorities1/?cid=41" target="_blank" rel="noopener">🏛️ الجهات الرسمية المختصة بإصدار الأبوستيل (لاهاي)</a><p style="font-size:12px;color:#5d6b6a;margin:10px 0 0">المصدر: <a href="https://www.hcch.net/en/news-archive/details/?varevent=887" target="_blank" rel="noopener">مؤتمر لاهاي (HCCH)</a> — دخول الاتفاقية حيز التنفيذ للمملكة، وتعميم وزارة الخارجية رقم 44073468 بتاريخ 15/9/1444هـ بعدم الحاجة لتصديق الوثائق الأجنبية التي تحمل الأبوستيل.</p></div>`;M.onclick=e=>{if(e.target===M)M.style.display='none'};document.body.appendChild(M);document.addEventListener('keydown',e=>{if(e.key==='Escape')M.style.display='none'})}M.style.display='flex';M.querySelector('.x').focus()}
 function apPop(btn,ar,note){let P=document.getElementById('apop');if(!P){P=document.createElement('div');P.id='apop';document.body.appendChild(P);document.addEventListener('click',e=>{if(!P.contains(e.target)&&!e.target.classList.contains('ab'))P.style.display='none'})}
 P.innerHTML=`<b>${ar} — عضو في اتفاقية أبوستيل</b><p>${note?'تسري على الدولة '+note+'. ':''}تصدّق الوثائق بختم أبوستيل من الجهة المختصة في الدولة بدل تصديق السفارة.</p><a class="o" href="https://www.hcch.net/en/instruments/conventions/authorities1/?cid=41" target="_blank" rel="noopener">🏛️ الجهة الرسمية المختصة (لاهاي)</a><a class="g" href="#" onclick="event.preventDefault();apSteps()">📎 خطوات رفع الأبوستيل في منصة التأشيرات</a><a class="c" href="https://apostille.ong/ar/product/apostille/" target="_blank" rel="noopener">خدمة تصديق خاصة مدفوعة<small>apostille.ong · من 195 يورو · ليست جهة رسمية</small></a>`;
 const r=btn.getBoundingClientRect();P.style.display='block';P.style.top=(scrollY+r.bottom+6)+'px';P.style.left=Math.max(8,Math.min(innerWidth-P.offsetWidth-8,r.right-P.offsetWidth))+'px';P.scrollIntoView({block:'nearest',behavior:'smooth'})}
