@@ -150,4 +150,5 @@ res.onclick=e=>{const d=e.target.closest('[data-i]');if(d)pick(+d.dataset.i)};
 document.addEventListener('click',e=>{if(!e.target.closest('.sw'))res.style.display='none'});
 
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfbOLYUpul6WEDqykOaOOL2dG7dIhbjHBMfprYQDkeSIUIO4w/viewform';Object.keys(D.idx).forEach(k=>{const [pi,y]=D.idx[k],p=D.pages[pi],el=document.getElementById('p'+(pi+1));if(!el)return;const a=document.createElement('a');a.className='eb';a.textContent='✏️';a.href=FORM+'?usp=pp_url&entry.875810029='+encodeURIComponent(k);a.target='_blank';a.rel='noopener';a.title='أرسل ملاحظة أو تعديلاً عن '+k.split(' — ')[0];a.style.cssText=`right:${pct(p.w-581,p.w)};top:${pct(y+29,p.h)};width:${pct(15,p.w)};height:${pct(15,p.h)}`;el.appendChild(a)});
-</script></body></html>
+</script><script data-goatcounter="https://tmshale.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
