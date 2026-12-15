@@ -8,8 +8,13 @@
   var fmt = function (s, o) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); };
   var norm = QA.norm, cname = function (c) { return QA.cname(c, lang); };
   var count = function (c) { return (C[c.en] || []).reduce(function (s, x) { return s + x[1].length; }, 0); };
+  var units = function (n) {
+    var u = S.unit_c, w = u;
+    if (typeof u === 'object') { var r = 'other'; try { r = new Intl.PluralRules(lang).select(n); } catch (e) {} w = u[r] || u.other; }
+    return fmt(S.cnt || '{n} {u}', { n: n, u: w });
+  };
   var store = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-  var WAFID = 'wafid.com';
+  var flag = function (iso) { return /^[A-Z]{2}$/.test(iso) ? '<img class="fl" src="images/flags/' + iso.toLowerCase() + '.webp" alt="" width="24" height="18" loading="lazy">' : ''; };
   var linkify = function (s) { return E(s).replace(/(wafid\.com[\w\/\-]*)/g, '<a dir="ltr" href="https://$1" target="_blank" rel="noopener">$1</a>').replace(/(absher\.sa)/g, '<a dir="ltr" href="https://www.absher.sa/" target="_blank" rel="noopener">$1</a>').replace(/(customercare@mofa\.gov\.sa)/g, '<a href="mailto:$1">$1</a>').replace(/(920011114)/g, '<a href="tel:$1">$1</a>'); };
   var get = function (k) { return k.split('.').reduce(function (o, p) { return o && o[p]; }, S); };
 
@@ -80,7 +85,7 @@
     $('#abhelp').innerHTML = '<h3>' + E(S.ab_help_t) + '</h3>' + S.ab_help.map(function (s) { return '<p>' + E(s) + '</p>'; }).join('');
     $('#abnote').textContent = S.ab_note;
     $('#gfc').innerHTML = S.gf_c.map(function (s, i) { return '<li>' + (i === 2 ? E(s).replace(/(Absher|أبشر|ابشر|আবশের)/, '<a href="#absher">$1</a>') : E(s)) + '</li>'; }).join('');
-    $('#gulfl').innerHTML = A.filter(function (c) { return c.r === 'gulf'; }).map(function (c) { return '<a class="btn" href="#c-' + c.iso + '">' + QA.flag(c.iso) + ' ' + E(cname(c)) + '</a>'; }).join('');
+    $('#gulfl').innerHTML = A.filter(function (c) { return c.r === 'gulf'; }).map(function (c) { return '<a class="btn" href="#c-' + c.iso + '">' + flag(c.iso) + E(cname(c)) + '</a>'; }).join('');
     faq();
     $('#src').innerHTML = SRC.map(function (s) { return '<li><a href="' + E(s[0]) + '" target="_blank" rel="noopener">' + E(lang === 'ar' ? s[1] : s[2]) + '</a></li>'; }).join('');
     try { $('#upd').textContent = new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(new Date(2026, 11, 7)); } catch (e) { $('#upd').textContent = '2026-12-07'; }
@@ -119,7 +124,7 @@
     try { coll = new Intl.Collator(lang); } catch (e) { coll = { compare: function (a, b) { return a < b ? -1 : 1; } }; }
     var out = A.filter(function (c) { return (filt === 'all' || c.r === filt) && (!q || hay(c).indexOf(q) > -1); })
       .sort(function (a, b) { return coll.compare(cname(a), cname(b)); })
-      .map(function (c) { var n = count(c); return '<a href="#c-' + c.iso + '"><span>' + QA.flag(c.iso) + ' ' + E(cname(c)) + '<small>' + E(lang === 'en' ? '' : c.en) + (n ? (lang === 'en' ? '' : ' · ') + n + ' ' + E(S.unit_c) : '') + '</small></span><span class="tag ' + c.r + '">' + E(S.routes[c.r]) + '</span></a>'; });
+      .map(function (c) { var n = count(c); return '<a href="#c-' + c.iso + '"><span>' + flag(c.iso) + E(cname(c)) + '<small>' + E(lang === 'en' ? '' : c.en) + (n ? (lang === 'en' ? '' : ' · ') + E(units(n)) : '') + '</small></span><span class="tag ' + c.r + '">' + E(S.routes[c.r]) + '</span></a>'; });
     $('#clist').innerHTML = out.join('') || '<p class="empty">' + E(S.none) + '</p>';
   }
 
@@ -145,9 +150,9 @@
     var links = c.l.map(function (l) { return '<a class="btn" href="' + E(l[1]) + '" target="_blank" rel="noopener">' + E(T['l_' + l[0]]) + '</a>'; }).join('');
     var n = count(c), back = root.dir === 'rtl' ? '←' : '→';
     $('#cbody').innerHTML = '<div class="crumb"><a href="#home">' + E(S.nav[0]) + '</a> ' + back + ' <a href="#medical">' + E(S.nav[1]) + '</a> ' + back + ' ' + E(cname(c)) + '</div>' +
-      '<div class="chead"><h2>' + QA.flag(c.iso) + ' ' + E(cname(c)) + (lang !== 'en' ? ' <small>' + E(c.en) + '</small>' : '') + '</h2><span class="tag ' + c.r + '" style="font-size:15px;padding:6px 14px">' + E(S.c_route) + ': ' + E(S.routes[c.r]) + '</span></div>' +
+      '<div class="chead"><h2>' + flag(c.iso) + E(cname(c)) + (lang !== 'en' ? ' <small>' + E(c.en) + '</small>' : '') + '</h2><span class="tag ' + c.r + '" style="font-size:15px;padding:6px 14px">' + E(S.c_route) + ': ' + E(S.routes[c.r]) + '</span></div>' +
       '<div class="two"><div class="box"><h3>' + E(S.c_need) + '</h3>' + r + '</div><div class="box facts"><h3>' + E(S.c_info) + '</h3>' + notes.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '<div class="links">' + links + '</div></div></div>' +
-      '<h3 style="margin-top:30px">' + E(fmt(S.c_list, { c: cname(c) })) + (n ? ' <span class="tag">' + n + ' ' + E(S.unit_c) + '</span>' : '') + '</h3>' +
+      '<h3 style="margin-top:30px">' + E(fmt(S.c_list, { c: cname(c) })) + (n ? ' <span class="tag">' + E(units(n)) + '</span>' : '') + '</h3>' +
       (n ? '<div class="cities" id="cities"></div><input class="fin" id="cq" type="search" placeholder="' + E(S.c_search_ph) + '" aria-label="search"><div class="cc" id="cc"></div>' : '<p class="empty" style="margin-bottom:40px">' + E(S.c_none) + '</p>');
     if (n) { cityBar(); centers(); $('#cq').addEventListener('input', centers); }
   }
@@ -170,10 +175,10 @@
   function sug() {
     var q = norm($('#q').value.trim()), box = $('#sug');
     if (q.length < 2) { box.style.display = 'none'; return; }
-    var out = A.filter(function (c) { return hay(c).indexOf(q) > -1; }).slice(0, 5).map(function (c) { return '<a href="#c-' + c.iso + '"><span>' + QA.flag(c.iso) + ' ' + E(cname(c)) + '</span><small>' + E(S.routes[c.r]) + '</small></a>'; });
+    var out = A.filter(function (c) { return hay(c).indexOf(q) > -1; }).slice(0, 5).map(function (c) { return '<a href="#c-' + c.iso + '"><span>' + flag(c.iso) + E(cname(c)) + '</span><small>' + E(S.routes[c.r]) + '</small></a>'; });
     var ci = [], ct = [];
     A.forEach(function (c) { (C[c.en] || []).forEach(function (x, i) {
-      if (ci.length < 4 && norm(x[0]).indexOf(q) > -1) ci.push('<a href="#c-' + c.iso + '" data-city="' + i + '"><span dir="ltr">' + E(x[0]) + '</span><small>' + E(fmt(S.city_in, { c: cname(c) })) + ' · ' + x[1].length + ' ' + E(S.unit_c) + '</small></a>');
+      if (ci.length < 4 && norm(x[0]).indexOf(q) > -1) ci.push('<a href="#c-' + c.iso + '" data-city="' + i + '"><span dir="ltr">' + E(x[0]) + '</span><small>' + E(fmt(S.city_in, { c: cname(c) })) + ' · ' + E(units(x[1].length)) + '</small></a>');
       if (q.length > 2) x[1].forEach(function (r) { if (ct.length < 5 && norm(r[0]).indexOf(q) > -1) ct.push('<a href="#c-' + c.iso + '" data-city="' + i + '"><span dir="ltr">' + E(r[0]) + '</span><small>' + E(x[0]) + ' · ' + E(cname(c)) + '</small></a>'); });
     }); });
     box.innerHTML = out.concat(ci, ct).join('') || '<a>' + E(S.none) + '</a>'; box.style.display = 'block';
