@@ -1,4 +1,4 @@
-/* Guide site: language, routing, countries and centers. Countries and medical texts come from assistant.js (window.QA); site text from i18n.js (window.L). */
+/* Guide site: language, routing, countries and centers. Countries and medical texts come from data/guide-data.js (window.QA); site text from i18n.js (window.L). */
 (function () {
   'use strict';
   var $ = function (s) { return document.querySelector(s); };
