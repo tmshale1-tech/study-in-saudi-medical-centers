@@ -54,7 +54,24 @@ main{max-width:1000px;margin:auto;padding:14px 10px 80px}
 @media print{header,.hint,#top,#back,#tip,.sxh{display:none!important}.page{box-shadow:none;break-after:page;margin:0 auto}}
 .bar a.fb{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;text-decoration:none;white-space:nowrap}
 .eb{background:#fff;border:1px solid #bcd9d2;color:#0a4f45;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:clamp(5px,1.1vw,11px);box-shadow:0 1px 2px rgba(0,0,0,.12)}.eb:hover{background:#fff6dd;border-color:#d4b16a}
-</style></head><body>
+#pmap{max-width:780px;margin:-56px auto 90px;padding:0 10px}
+#pmap .card{background:#fff;border-radius:16px;padding:22px 24px;box-shadow:0 2px 10px rgba(10,79,69,.08);border-top:5px solid #d4b16a}
+#pmap h2{margin:0 0 6px;font-size:22px;color:#0a4f45;display:flex;align-items:center;gap:10px}
+#pmap h2 i{font-style:normal;width:36px;height:36px;border-radius:50%;background:#0a4f45;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+#pmap .intro{margin:0 0 16px;color:#4c5d5b;line-height:1.8;font-size:15px}
+#pmap .more{display:inline-block;margin-top:18px;background:#0a4f45;color:#fff;text-decoration:none;border-radius:10px;padding:9px 18px;font-weight:600;font-size:14px}
+#pmap .map{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:6px}
+#pmap .stage{display:flex;flex-direction:column;gap:9px;position:relative}
+#pmap .stage .hd{background:#e1f5ee;border:1px solid #0f6e56;border-radius:12px;padding:10px 6px;text-align:center;margin-bottom:8px}
+#pmap .stage .hd b{display:block;color:#085041;font-size:16px}
+#pmap .stage .hd small{display:block;color:#0f6e56;font-size:13px}
+#pmap .stage .it{background:#fff;border:1px solid #d6e2df;border-radius:8px;padding:7px 6px;text-align:center;font-size:14px;color:#3c4a48}
+#pmap .stage:not(:last-child) .hd:after{content:"";position:absolute;left:-15px;top:28px;width:13px;height:2px;background:#8a9a98}#pmap .stage:not(:last-child) .hd:before{content:"";position:absolute;left:-16px;top:24px;width:7px;height:7px;border-left:2px solid #8a9a98;border-bottom:2px solid #8a9a98;transform:rotate(45deg)}
+#pmap .stage.ln:after{content:"";position:absolute;bottom:-26px;left:50%;height:26px;border-left:1.5px dashed #b9c4c2}
+#pmap .shared{margin:26px auto 0;max-width:430px;text-align:center;background:#faeeda;border:1.5px dashed #b08a4a;border-radius:12px;padding:9px 12px;color:#633806}
+#pmap .shared b{display:block;font-size:16px}#pmap .shared span{font-size:14px;color:#854f0b}
+@media(max-width:760px){#pmap .map{grid-template-columns:1fr;gap:20px}#pmap .stage{display:grid;grid-template-columns:1fr 1fr;gap:7px}#pmap .stage .hd{grid-column:1/-1;margin-bottom:2px}#pmap .stage:not(:last-child) .hd:after,#pmap .stage:not(:last-child) .hd:before{display:none}#pmap .stage:not(:last-child):before{content:"↓";position:absolute;bottom:-21px;left:50%;transform:translateX(-50%);color:#8a9a98;font-weight:700}#pmap .stage.ln:after{display:none}#pmap .shared{margin-top:16px}}
+@media print{#pmap .map{grid-template-columns:repeat(5,1fr)}}</style></head><body>
 <header><div class="bar">
 <h1>دليل الفحص الطبي لتأشيرة الدراسة</h1>
 <div class="sw"><input id="q" placeholder="ابحث عن دولتك… (عربي أو English)" autocomplete="off"><div id="res"></div></div>
@@ -67,6 +84,20 @@ main{max-width:1000px;margin:auto;padding:14px 10px 80px}
 </div><div class="gb"></div></header>
 <p class="hint">نسخة تفاعلية من الدليل: ابحث عن دولتك من الأعلى، أو اضغط على الدولة في الخريطة، وكل الروابط والأزرار تعمل داخل الصفحة.</p>
 <main id="m"></main>
+<section id="pmap"><div class="card">
+<h2><i>🗺</i>خريطة معالجة طلبات الفحص الطبي</h2>
+<p class="intro">خريطة تشرح إجراء الفحص الطبي خطوة بعد خطوة، موجّهة للطالب الدولي، في ثلاثة مستويات: المرحلة، ثم الجهة المسؤولة عنها، ثم أهم تفاصيلها. تُقرأ المراحل من اليمين إلى اليسار.</p>
+<div class="map">
+<div class="stage"><div class="hd"><b>مسار دولتك</b><small>وافد أو السفارة</small></div><div class="it">وافد: إلكتروني</div><div class="it">يصل إلى KSA Visa</div><div class="it">السفارة: أصل ورقي</div><div class="it">مختوم ومصدّق</div></div>
+<div class="stage ln"><div class="hd"><b>قبل الرفع</b><small>الطالب ← المنصة</small></div><div class="it">PDF واحد ملوّن</div><div class="it">أختام مقروءة</div><div class="it">مطابقة الجواز</div><div class="it">جهة معتمدة</div></div>
+<div class="stage"><div class="hd"><b>الأبوستيل</b><small>جهة بلدك</small></div><div class="it">بديل التصديق</div><div class="it">يثبت التوقيع فقط</div><div class="it">تقرير، أبوستيل، ترجمة</div><div class="it">رمز QR واضح</div></div>
+<div class="stage ln"><div class="hd"><b>الرفض والإرجاع</b><small>وافد · المنصة</small></div><div class="it">غير لائق: شهران</div><div class="it">انتظر 26 يوماً</div><div class="it">تصحيح مجاني</div><div class="it">صحّح وأعد الرفع</div></div>
+<div class="stage"><div class="hd"><b>بعد الوصول</b><small>الجامعة · الجوازات</small></div><div class="it">فحص الإقامة</div><div class="it">نظام «إفادة»</div><div class="it">الهوية خلال 90 يوماً</div><div class="it">التأمين مستقل</div></div>
+</div>
+<div class="shared"><b>مشترك: صلاحية التقرير</b><span>وافد شهران · السفارة غالباً 3 أشهر</span></div>
+<a class="more" href="report.html">التفاصيل الكاملة لكل مرحلة ←</a>
+</div></section>
+
 <div id="tip"></div>
 <button id="back" onclick="goBack()">→ رجوع</button>
 <button id="top" onclick="go(0,0)">↑ الغلاف</button>
