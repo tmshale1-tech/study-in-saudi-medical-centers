@@ -1,4 +1,4 @@
-/* Site text in nine languages. Medical-exam texts (routes, steps, FAQ answers) come from assistant.js. */
+/* Site text in nine languages. Medical-exam texts (routes, steps, FAQ answers) come from data/guide-data.js. */
 window.L = {
 ar: {
 title: "دليل الطالب الدولي في السعودية",
