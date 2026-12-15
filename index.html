@@ -92,7 +92,7 @@ main{max-width:1000px;margin:auto;padding:14px 10px 80px}
 <div class="stage ln"><div class="hd"><b>قبل الرفع</b><small>الطالب ← المنصة</small></div><div class="it">PDF واحد ملوّن</div><div class="it">أختام مقروءة</div><div class="it">مطابقة الجواز</div><div class="it">جهة معتمدة</div></div>
 <div class="stage"><div class="hd"><b>الأبوستيل</b><small>جهة بلدك</small></div><div class="it">بديل التصديق</div><div class="it">يثبت التوقيع فقط</div><div class="it">تقرير، أبوستيل، ترجمة</div><div class="it">رمز QR واضح</div></div>
 <div class="stage ln"><div class="hd"><b>الرفض والإرجاع</b><small>وافد · المنصة</small></div><div class="it">غير لائق: شهران</div><div class="it">انتظر 26 يوماً</div><div class="it">تصحيح مجاني</div><div class="it">صحّح وأعد الرفع</div></div>
-<div class="stage"><div class="hd"><b>بعد الوصول</b><small>الجامعة · الجوازات</small></div><div class="it">فحص الإقامة</div><div class="it">نظام «إفادة»</div><div class="it">الهوية خلال 90 يوماً</div><div class="it">التأمين مستقل</div></div>
+<div class="stage"><div class="hd"><b>بعد الوصول</b><small>الجامعة · الجوازات</small></div><div class="it">هوية زائر لا إقامة</div><div class="it">هوية رقمية عند الدخول</div><div class="it">التأمين مستقل</div><div class="it">احتفظ بالتقرير</div></div>
 </div>
 <div class="shared"><b>مشترك: صلاحية التقرير</b><span>وافد: من آخر تعديل، والحجز بعد شهرين · السفارة غالباً 3 أشهر</span></div>
 <a class="more" href="report.html">التفاصيل الكاملة لكل مرحلة ←</a>
@@ -109,7 +109,7 @@ const pct=(v,t)=>(v/t*100)+'%';
 D.pages.forEach((p,i)=>{
   const el=document.createElement('section');el.className='page';el.id='p'+(i+1);
   el.style.aspectRatio=p.w+'/'+p.h;el.style.maxWidth=(p.w>p.h?1000:760)+'px';
-  const im=new Image();im.loading=i<3?'eager':'lazy';im.decoding='async';im.src='p/'+(i+1)+'.webp'+'?v=20261215b';im.alt='صفحة '+(i+1);el.appendChild(im);
+  const im=new Image();im.loading=i<3?'eager':'lazy';im.decoding='async';im.src='p/'+(i+1)+'.webp'+'?v=20261215c';im.alt='صفحة '+(i+1);el.appendChild(im);
   for(const l of p.l){const a=document.createElement('a');a.style.cssText=`right:${pct(p.w-l[2],p.w)};top:${pct(l[1],p.h)};width:${pct(l[2]-l[0],p.w)};height:${pct(l[3]-l[1],p.h)}`;
     if(l[4]==='__self'){a.href='#p3';a.title='أنت في النسخة التفاعلية';a.onclick=e=>{e.preventDefault();showTip('أنت الآن في النسخة التفاعلية — اضغط على أي دولة في الخريطة')}}
     else if(typeof l[4]==='string'){a.href=l[4];a.target='_blank';a.rel='noopener';a.title=l[4]}
@@ -182,5 +182,5 @@ res.onclick=e=>{const d=e.target.closest('[data-i]');if(d)pick(+d.dataset.i)};
 document.addEventListener('click',e=>{if(!e.target.closest('.sw'))res.style.display='none'});
 
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfbOLYUpul6WEDqykOaOOL2dG7dIhbjHBMfprYQDkeSIUIO4w/viewform';Object.keys(D.idx).forEach(k=>{const [pi,y]=D.idx[k],p=D.pages[pi],el=document.getElementById('p'+(pi+1));if(!el)return;const a=document.createElement('a');a.className='eb';a.textContent='✏️';a.href=FORM+'?usp=pp_url&entry.875810029='+encodeURIComponent(k);a.target='_blank';a.rel='noopener';a.title='أرسل ملاحظة أو تعديلاً عن '+k.split(' — ')[0];a.style.cssText=`right:${pct(p.w-581,p.w)};top:${pct(y+29,p.h)};width:${pct(15,p.w)};height:${pct(15,p.h)}`;el.appendChild(a)});
-</script><script src="assistant.js?v=2" defer></script><script data-goatcounter="https://tmshale.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</script><script src="assistant.js?v=3" defer></script><script data-goatcounter="https://tmshale.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
