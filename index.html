@@ -109,7 +109,7 @@ const pct=(v,t)=>(v/t*100)+'%';
 D.pages.forEach((p,i)=>{
   const el=document.createElement('section');el.className='page';el.id='p'+(i+1);
   el.style.aspectRatio=p.w+'/'+p.h;el.style.maxWidth=(p.w>p.h?1000:760)+'px';
-  const im=new Image();im.loading=i<3?'eager':'lazy';im.decoding='async';im.src='p/'+(i+1)+'.webp'+(i<2?'?v=20261214b':'');im.alt='صفحة '+(i+1);el.appendChild(im);
+  const im=new Image();im.loading=i<3?'eager':'lazy';im.decoding='async';im.src='p/'+(i+1)+'.webp'+'?v=20261215';im.alt='صفحة '+(i+1);el.appendChild(im);
   for(const l of p.l){const a=document.createElement('a');a.style.cssText=`right:${pct(p.w-l[2],p.w)};top:${pct(l[1],p.h)};width:${pct(l[2]-l[0],p.w)};height:${pct(l[3]-l[1],p.h)}`;
     if(l[4]==='__self'){a.href='#p3';a.title='أنت في النسخة التفاعلية';a.onclick=e=>{e.preventDefault();showTip('أنت الآن في النسخة التفاعلية — اضغط على أي دولة في الخريطة')}}
     else if(typeof l[4]==='string'){a.href=l[4];a.target='_blank';a.rel='noopener';a.title=l[4]}
