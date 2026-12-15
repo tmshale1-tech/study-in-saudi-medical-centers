@@ -82,18 +82,25 @@ nav a.on{color:var(--green);border-bottom-color:var(--green)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr);margin-top:20px}}
 
 /* leaders */
-.lead{background:linear-gradient(45deg,#092A1E 0%,#156b45 100%);color:#fff;padding:52px 0;margin-top:40px;position:relative;overflow:hidden}
-.lead h2{color:#fff;text-align:center}.lead h2 span{color:var(--gold)}
-.orn{width:200px;height:10px;margin:0 auto 30px;background:linear-gradient(90deg,transparent,#C9A45C 30%,#C9A45C 70%,transparent) center/100% 1px no-repeat;position:relative}.orn::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;background:#C9A45C;transform:translate(-50%,-50%) rotate(45deg)}
-.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;max-width:960px;margin:0 auto}
-.ldr{text-align:center}
-.ldr img{width:min(240px,62%);aspect-ratio:388/534;object-fit:cover;border-radius:999px 999px 14px 14px;border:5px solid #C9A45C;box-shadow:0 12px 30px rgba(0,0,0,.3);display:block;margin:0 auto 16px;background:#0e3b2b}
-.role{display:inline-block;background:#C9A45C;color:var(--dark);font-weight:700;font-size:14px;border-radius:99px;padding:4px 16px}
-.ldr h3{color:#fff;font-size:20px;margin:10px 0 2px}.ldr .sub{color:#D2E9DD;font-size:14px}
-.q{position:relative;margin-top:28px;border:1px solid rgba(201,164,92,.6);background:rgba(255,255,255,.05);border-radius:14px;padding:26px 20px 18px;line-height:1.95}
-.q::before{content:"\201D";position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:#0f3d2c;border:1px solid #C9A45C;color:#C9A45C;font-size:26px;line-height:44px}
-.q .ar{direction:rtl;font-size:16.5px}.q .tr{color:#D2E9DD;font-size:14px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15)}.q .tr small{display:block;color:#C9A45C;font-size:12px}
-@media(max-width:760px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+.lead{background:#fff;border-bottom:1px solid var(--line);padding:34px 0 38px;position:relative}
+.lead::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0,rgba(201,164,92,.12),transparent 60%);pointer-events:none}
+.lead .wrap{position:relative}
+.lead h2{text-align:center;font-size:clamp(22px,3.4vw,30px);color:var(--dark);margin:0}.lead h2 span{color:#A8823A}
+.orn{width:180px;height:12px;margin:10px auto 26px;background:linear-gradient(90deg,transparent,#C9A45C 30%,#C9A45C 70%,transparent) center/100% 1px no-repeat;position:relative}.orn::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;background:#C9A45C;transform:translate(-50%,-50%) rotate(45deg)}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1000px;margin:0 auto}
+.ldr{display:grid;grid-template-rows:auto auto 1fr;justify-items:center;text-align:center;margin:0}
+.ldr img{width:190px;height:auto;aspect-ratio:388/534;object-fit:cover;border-radius:999px 999px 12px 12px;border:4px solid #C9A45C;box-shadow:0 10px 24px rgba(9,42,30,.18);display:block;margin-bottom:14px;background:#0e3b2b}
+.role{display:inline-block;background:#F7F0E1;border:1px solid #E6D3A8;color:#7A5B1E;font-weight:700;font-size:13.5px;border-radius:99px;padding:3px 14px}
+.ldr h3{color:var(--dark);font-size:19px;margin:8px 0 2px;line-height:1.45}.ldr .sub{color:var(--mute);font-size:14px}
+.q{position:relative;align-self:stretch;margin:24px 0 0;border:1px solid #E6D3A8;background:linear-gradient(180deg,#FCFAF4,#fff);border-radius:12px;padding:26px 22px 18px;line-height:2}
+.q::before{content:"\201D";position:absolute;top:-19px;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #C9A45C;color:#A8823A;font-size:26px;line-height:44px;font-family:Georgia,serif}
+.q .ar{margin:0;color:var(--head);font-size:16.5px;font-weight:500}
+.q .tr{color:var(--ink);font-size:14px;line-height:1.75;margin-top:12px;padding-top:12px;border-top:1px dashed #E6D3A8;text-align:start}.q .tr small{display:block;color:#A8823A;font-size:12px;font-weight:600}
+@media(max-width:760px){
+.lead{padding:24px 0 28px}.lgrid{grid-template-columns:minmax(0,1fr);gap:22px}
+.ldr{grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto;justify-items:start;text-align:start;column-gap:14px;align-items:center}
+.ldr img{width:96px;margin:0;grid-row:1;border-width:3px}.ldr .meta{grid-row:1}.ldr h3{font-size:16.5px}
+.q{grid-column:1/-1;margin-top:20px;padding:22px 16px 14px}.q .ar{font-size:15.5px;text-align:center}}
 
 /* lists */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -153,6 +160,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <main>
 <section class="v" id="v-home">
+  <div class="lead">
+    <div class="wrap">
+      <h2 id="lead_t"></h2>
+      <div class="orn"></div>
+      <div class="lgrid">
+        <article class="ldr">
+          <img src="images/leader-king.webp" alt="" width="388" height="534">
+          <div class="meta"><span class="role" id="k0"></span><h3 id="k1"></h3><div class="sub" id="k2"></div></div>
+          <blockquote class="q"><p class="ar" lang="ar" dir="rtl">إن التعارف بين شعوب الأمم هو السبيل نحو صداقة دائمة، وتعاون مثمر وتعايش في أمن وسلام، وهذه جميعاً تُبنى على قواعد المعرفة عن حضارات هذه الأمم وثقافاتها وتجاربها وتطلعاتها.</p><div class="tr" id="k3"></div></blockquote>
+        </article>
+        <article class="ldr">
+          <img src="images/leader-crown-prince.webp" alt="" width="388" height="534">
+          <div class="meta"><span class="role" id="cp0"></span><h3 id="cp1"></h3><div class="sub" id="cp2"></div></div>
+          <blockquote class="q"><p class="ar" lang="ar" dir="rtl">رؤيتنا لبلادنا التي نريدها، دولة قوية مزدهرة تتسع للجميع، دستورها الإسلام، ومنهجها الوسطية، تتقبل الآخر، سنرحب بالكفاءات من كل مكان، وسيلقى كل احترام من جاء ليشاركنا البناء والنجاح.</p><div class="tr" id="cp3"></div></blockquote>
+        </article>
+      </div>
+    </div>
+  </div>
   <div class="hero">
     <svg class="motif" viewBox="0 0 100 70" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M18 40 48 10M28 50 58 20M38 60 68 30M30 12 60 42M40 4 70 34M20 22 50 52"/><rect x="40" y="29" width="8" height="8" fill="#fff" stroke="none" transform="rotate(45 44 33)"/></svg>
     <div class="wrap">
@@ -173,24 +198,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="cards" id="cards"></div>
     <div class="note i" style="margin-top:26px" id="scope"></div>
     <div class="note" id="warn"></div>
-  </div>
-  <div class="lead">
-    <div class="wrap">
-      <h2 id="lead_t"></h2>
-      <div class="orn"></div>
-      <div class="lgrid">
-        <div class="ldr">
-          <img src="images/leader-king.webp" alt="" width="388" height="534" loading="lazy">
-          <span class="role" id="k0"></span><h3 id="k1"></h3><div class="sub" id="k2"></div>
-          <div class="q"><div class="ar">إن التعارف بين شعوب الأمم هو السبيل نحو صداقة دائمة وتعاون مثمر وتعايش في أمن وسلام، وهذه جميعاً تُبنى على قواعد المعرفة عن حضارات هذه الأمم وثقافاتها وتجاربها وتطلعاتها.</div><div class="tr" id="k3"></div></div>
-        </div>
-        <div class="ldr">
-          <img src="images/leader-crown-prince.webp" alt="" width="388" height="534" loading="lazy">
-          <span class="role" id="cp0"></span><h3 id="cp1"></h3><div class="sub" id="cp2"></div>
-          <div class="q"><div class="ar">رؤيتنا لبلادنا التي نريدها، دولة قوية مزدهرة تتسع للجميع، دستورها الإسلام، ومنهجها الوسطية، تتقبل الآخر، سنرحب بالكفاءات من كل مكان، وسيلقى كل احترام من جاء ليشاركنا البناء والنجاح.</div><div class="tr" id="cp3"></div></div>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -247,7 +254,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="rate"><div class="wrap"><div><b data-t="ft_rate"></b> <span class="upd"><span data-t="ft_upd"></span> <span id="upd"></span></span></div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfbOLYUpul6WEDqykOaOOL2dG7dIhbjHBMfprYQDkeSIUIO4w/viewform" target="_blank" rel="noopener" data-t="ft_fb"></a></div></div>
 <footer><div class="wrap"><div><b data-t="ft_by"></b><br><span data-t="ft_disc"></span></div></div></footer>
 
-<script src="i18n.js?v=2" defer></script>
+<script src="i18n.js?v=3" defer></script>
 <script src="assistant.js?v=5" defer></script>
 <script src="app.js?v=1" defer></script>
 <script data-goatcounter="https://tmshale.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
